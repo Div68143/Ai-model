@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog vs Cat Classifier</title>
+
+  <!-- TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+
+  <!-- Teachable Machine Image Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #webcam-container {
+      margin: 20px;
+    }
+
+    #label-container {
+      margin-top: 10px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #222;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐶 Dog vs Cat 🐱 Classifier</h1>
+  <button onclick="init()">Start Webcam</button>
+  <div id="webcam-container"></div>
+  <div id="label-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

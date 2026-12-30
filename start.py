@@ -30,6 +30,10 @@ for name, digest in digests.items():
     p.write_bytes(data)
 
 
+import sys
+if "--prepare" in sys.argv:
+    sys.exit(0)
+
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] not in [

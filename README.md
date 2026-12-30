@@ -1,5 +1,7 @@
 # Whisker · Cat and dog image classifier
 
+**[Open the live app](https://div68143.github.io/Ai-model/)**
+
 This project uses the original [Teachable Machine model](https://teachablemachine.withgoogle.com/models/4Jr3xtfHU/) and runs predictions in the browser.
 
 ## Launch

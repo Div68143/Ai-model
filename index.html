@@ -1,65 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dog vs Cat Classifier</title>
-
-  <!-- TensorFlow.js -->
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
-
-  <!-- Teachable Machine Image Library -->
-  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
-
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Whisker · Cats and dogs</title
+  ><link rel="stylesheet" href="style.css" />
   <style>
+    :root {
+      --accent: #813d23;
+    }
     body {
-      margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      background: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+      background: #fbf5ed;
     }
-
-    h1 {
-      color: #333;
+    canvas {
+      background: #f6eee4;
+      width: 100%;
+      aspect-ratio: 1;
     }
-
-    #webcam-container {
-      margin: 20px;
+    #score {
+      font-size: 34px;
     }
-
-    #label-container {
-      margin-top: 10px;
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: #222;
+    progress {
+      height: 24px;
     }
-
-    button {
-      padding: 10px 20px;
-      font-size: 1rem;
-      border: none;
-      border-radius: 8px;
-      background-color: #007bff;
-      color: white;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    button:hover {
-      background-color: #0056b3;
+    video {
+      display: none;
     }
   </style>
-</head>
-<body>
-  <h1>🐶 Dog vs Cat 🐱 Classifier</h1>
-  <button onclick="init()">Start Webcam</button>
-  <div id="webcam-container"></div>
-  <div id="label-container"></div>
-
+  <header>WHISKER / 01 <span>Local inference</span></header>
+  <main>
+    <h1>Cat or dog?</h1>
+    <p>
+      Use a clear photo with one animal in the center. Photos stay in this tab.
+    </p>
+    <div class="grid">
+      <article>
+        <canvas width="400" height="400" id="frame"></canvas
+        ><video muted playsinline></video
+        ><label
+          >Choose a photo<input type="file" id="photo" accept="image/*"
+        /></label>
+        <div class="row">
+          <button id="camera">Start camera</button
+          ><button class="ghost" id="stop">Stop camera</button>
+        </div>
+      </article>
+      <div>
+        <article>
+          <small>MODEL OUTPUT</small>
+          <h2 id="score" role="status">Loading model…</h2>
+          <div id="results"></div>
+          <button id="retry" hidden>Retry loading</button>
+        </article>
+        <section>
+          <h2>Reading the scores</h2>
+          This two-class model must choose between cats and dogs. Scores on
+          other subjects can be misleading. A leading score below 70% is flagged
+          as uncertain.
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="assets/tf.min.js"></script>
+  <script src="assets/tm.min.js"></script>
   <script src="script.js"></script>
-</body>
 </html>
